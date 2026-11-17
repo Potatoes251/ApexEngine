@@ -9,7 +9,7 @@ void Apex::LogSystem::Log(LogLevel lvl, std::string cat, std::string msg)
 	}
 }
 
-void Apex::LogSystem::AddSink(ISink* sink)
+void Apex::LogSystem::AddSink(ILogger* sink)
 {
 	m_sinks.push_back(sink);
 }

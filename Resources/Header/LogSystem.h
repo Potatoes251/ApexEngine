@@ -20,10 +20,10 @@ namespace Apex
 
 		static void Log(LogLevel lvl, std::string cat, std::string msg);
 
-		static void AddSink(ISink* sink);
+		static void AddSink(ILogger* sink);
 
 	private:
-		static inline std::vector<ISink*> m_sinks;
+		static inline std::vector<ILogger*> m_sinks;
 	};
 
 	template<typename ...Args>

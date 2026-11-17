@@ -21,7 +21,7 @@ namespace Apex
 		int			m_count = 1;
 	};
 
-	class ISink
+	class ILogger
 	{
 	public:
 		virtual void Add(LogEntry entry) = 0;

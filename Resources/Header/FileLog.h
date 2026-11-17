@@ -8,7 +8,7 @@
 
 namespace Apex
 {
-	class FileLog : public ISink
+	class FileLog : public ILogger
 	{
 	public:
 		FileLog(std::string path);

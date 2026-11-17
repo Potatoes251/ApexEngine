@@ -14,7 +14,7 @@ namespace Apex
 	namespace UserInterface { class IGUI; }
 
 	// editor console
-	class Console : public ISink
+	class Console : public ILogger
 	{
 	public:
 		Console(UserInterface::IGUI* gui) : m_gui(gui) {}
