@@ -21,12 +21,8 @@ target_include_directories(${PHYS_NAME}
 target_include_directories(${PHYS_NAME} PRIVATE ${LIB_INCLUDE_DIR})
 target_link_libraries(${PHYS_NAME}
     PRIVATE Glad
-    PRIVATE GLFW
-    PRIVATE ImGui
-    PRIVATE IrrKlang
     PRIVATE FBX
     PRIVATE PhysX
-    PRIVATE LUA
     PRIVATE opengl32
     PRIVATE user32
     PRIVATE gdi32

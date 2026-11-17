@@ -22,12 +22,7 @@ PRIVATE ${LOW_INCLUDE_DIR}
 target_include_directories(${RESOURCES_NAME} PRIVATE ${LIB_INCLUDE_DIR})
 target_link_libraries(${RESOURCES_NAME}
     PRIVATE Glad
-    PRIVATE GLFW
-    PRIVATE ImGui
-    PRIVATE IrrKlang
     PRIVATE FBX
-    PRIVATE PhysX
-    PRIVATE LUA
     PRIVATE opengl32
     PRIVATE user32
     PRIVATE gdi32
