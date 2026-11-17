@@ -8,7 +8,7 @@
 #include "ResourceManager.h"
 #include "Object.h"
 
-#include "Physic.h"
+#include "IPhysics.h"
 
 #include "Skybox.h"
 
@@ -26,7 +26,7 @@ namespace Apex::Rendering
 	class Scene
 	{
 	public:
-		Scene() = default;
+		Scene() { m_physics = std::shared_ptr<Physic::IPhysics>(Physic::CreatePhysXPhysic()); }
 		~Scene() = default;
 		Scene(const Scene&) = delete;
 		Scene& operator=(const Scene&) = delete;
@@ -70,7 +70,7 @@ namespace Apex::Rendering
 
 		void InsertBefore(Apex::Data::Object* dragged, Apex::Data::Object* target);
 		void InsertAfter(Apex::Data::Object* dragged, Apex::Data::Object* target);
-		Physic::PhysicSystem* GetPhysic() { return &m_physics; }
+		std::weak_ptr<Physic::IPhysics> GetPhysic() { return m_physics; }
 		Pathfinding::WaypointGraph* GetGraph() { return &m_graph; }
 
 		void Save();
@@ -83,7 +83,7 @@ namespace Apex::Rendering
 		void DestroyPendingObject();
 		void DestroyObject(Apex::Data::Object* obj);
 
-		Physic::PhysicSystem m_physics;
+		std::shared_ptr<Physic::IPhysics> m_physics;
 		Pathfinding::WaypointGraph m_graph;
 
 		std::string m_name;

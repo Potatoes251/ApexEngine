@@ -197,8 +197,10 @@ void Apex::Application::LoadScene(const std::string& path, bool startScene)
         auto* body = obj->GetComponent<RigidBodyComponent>();
         auto* collider = obj->GetComponent<Collider>();
 
-        if (body && collider)
-            m_scene->GetPhysic()->CreateActor(*collider, *body);
+        std::shared_ptr<IPhysics> phys = m_scene->GetPhysic().lock();
+
+        if (body && collider && phys)
+            phys->CreateActor(*collider, *body);
     }
     
     if (startScene)

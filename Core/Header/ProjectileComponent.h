@@ -6,7 +6,7 @@
 
 namespace Apex::Physic
 {
-    class PhysicSystem;
+    class PhysXSystem;
 }
 
 namespace Apex::Gameplay

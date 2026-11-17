@@ -2,7 +2,7 @@
 
 #include "Object.h"
 #include "Camera.h"
-#include "Physic.h"
+#include "IPhysics.h"
 #include "Rigidbody.h"
 #include "WaterVolume.h"
 #include "CapsuleCollider.h"
@@ -72,8 +72,11 @@ void CharacterController::OnStart()
 
 void CharacterController::OnFixedUpdate(float deltatime_s)
 {
+	std::shared_ptr<IPhysics> phys = m_physic.lock();
+
 	UpdateGrounded();
-	if (!m_collider) return;
+	
+	if (!phys || !m_collider) return;
 
 	m_previousPos = m_targetPos;
 
@@ -88,6 +91,7 @@ void CharacterController::OnFixedUpdate(float deltatime_s)
 	LibMath::Vector3 remaining = displacement;
 	constexpr int MAX_ITERATIONS = 3;
 
+
 	for (int i = 0; i < MAX_ITERATIONS; i++)
 	{
 		if (remaining.magnitudeSquared() == 0.f) break;
@@ -96,7 +100,7 @@ void CharacterController::OnFixedUpdate(float deltatime_s)
 		HitResult hit;
 
 		LibMath::Vector3 startPos = m_targetPos - LibMath::Vector3{ 0, m_collider->GetHalfHeight(), 0 };
-		if (m_physic->Sweep(hits, startPos, remaining.normalized(), *m_collider, remaining.magnitude())
+		if (phys->Sweep(hits, startPos, remaining.normalized(), *m_collider, remaining.magnitude())
 			&& FindClosestHit(hits, hit))
 		{
 			m_targetPos += remaining.normalized() * (hit.m_distance - .01f);
@@ -176,14 +180,16 @@ bool CharacterController::FindClosestHit(std::vector<HitResult> const& hits, Hit
 
 void CharacterController::UpdateGrounded()
 {
-	if (!m_physic || !m_collider) return;
+	std::shared_ptr<IPhysics> phys = m_physic.lock();
+
+	if (!phys || !m_collider) return;
 
 	std::vector<HitResult> hits;
 	HitResult hit;
 	
 	LibMath::Vector3 rayStart = m_targetPos + LibMath::Vector3(0, m_collider->GetHalfHeight(), 0);
 
-	m_grounded = m_physic->Sweep(hits, rayStart, LibMath::Vector3::down(), *m_collider, m_groundedDistance + m_collider->GetHalfHeight())
+	m_grounded = phys->Sweep(hits, rayStart, LibMath::Vector3::down(), *m_collider, m_groundedDistance + m_collider->GetHalfHeight())
 				&& FindClosestHit(hits, hit);
 }
 

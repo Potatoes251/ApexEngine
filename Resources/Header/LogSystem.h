@@ -1,7 +1,7 @@
 #ifndef LOGGER
 #define LOGGER
 
-#include "ISink.h"
+#include "ILogger.h"
 
 #include <string>
 #include <vector>

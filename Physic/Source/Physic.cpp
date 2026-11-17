@@ -19,7 +19,12 @@ using namespace Apex::Physic;
 using namespace Apex::Rendering;
 using namespace Apex::Resources;
 
-PhysicSystem::PhysicSystem() : m_simCallback(this)
+IPhysics* Apex::Physic::CreatePhysXPhysic()
+{
+	return new PhysXSystem();
+}
+
+PhysXSystem::PhysXSystem() : m_simCallback(this)
 {
 	m_physicInstanceCount++;
 	physx::PxTolerancesScale scale;
@@ -74,7 +79,7 @@ PhysicSystem::PhysicSystem() : m_simCallback(this)
 	);
 }
 
-PhysicSystem::~PhysicSystem()
+PhysXSystem::~PhysXSystem()
 {
 	m_physicInstanceCount--;
 	if (m_scene)       m_scene->release();
@@ -89,7 +94,7 @@ PhysicSystem::~PhysicSystem()
 	}
 }
 
-void PhysicSystem::CreateActor(Collider const& collider, RigidBodyComponent& rigidBody)
+void PhysXSystem::CreateActor(Collider const& collider, RigidBodyComponent& rigidBody)
 {
 	physx::PxShape* shape = nullptr;
 	switch (collider.GetType())
@@ -135,7 +140,7 @@ void PhysicSystem::CreateActor(Collider const& collider, RigidBodyComponent& rig
 	shape->release();
 }
 
-void PhysicSystem::RemoveActor(RigidBodyComponent const& rigidbody)
+void PhysXSystem::RemoveActor(RigidBodyComponent const& rigidbody)
 {
 	for (auto it = m_rigidBodies.begin(); it != m_rigidBodies.end(); ++it)
 	{
@@ -160,7 +165,7 @@ void PhysicSystem::RemoveActor(RigidBodyComponent const& rigidbody)
 	}
 }
 
-bool PhysicSystem::Raycast(HitResult& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance, bool onlyStatic)
+bool PhysXSystem::Raycast(HitResult& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance, bool onlyStatic)
 {
 	physx::PxQueryFilterData filterData;
 	if (onlyStatic)
@@ -183,7 +188,7 @@ bool PhysicSystem::Raycast(HitResult& hit_out, LibMath::Vector3 position, LibMat
 	return result;
 }
 
-bool Apex::Physic::PhysicSystem::Raycast(std::vector<HitResult>& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance)
+bool Apex::Physic::PhysXSystem::Raycast(std::vector<HitResult>& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance)
 {
 	hit_out.clear();
 	physx::PxRaycastHit hits[16];
@@ -210,7 +215,7 @@ bool Apex::Physic::PhysicSystem::Raycast(std::vector<HitResult>& hit_out, LibMat
 	return true;
 }
 
-bool PhysicSystem::Sweep(
+bool PhysXSystem::Sweep(
 	HitResult& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, 
 	Collider const& collider, float distance)
 {
@@ -256,7 +261,7 @@ bool PhysicSystem::Sweep(
 	return true;
 }
 
-bool PhysicSystem::Sweep(
+bool PhysXSystem::Sweep(
 	std::vector<HitResult>& sweep_out, LibMath::Vector3 position, LibMath::Vector3 direction, Collider const& collider, float distance)
 {
 	sweep_out.clear();
@@ -311,7 +316,7 @@ bool PhysicSystem::Sweep(
 	return true;
 }
 
-void PhysicSystem::Update(float deltaTime_s)
+void PhysXSystem::Update(float deltaTime_s)
 {
 	SyncToPhysx();
 	m_scene->simulate(deltaTime_s);
@@ -319,7 +324,7 @@ void PhysicSystem::Update(float deltaTime_s)
 	SyncFromPhysx();
 }
 
-void PhysicSystem::SyncFromPhysx()
+void PhysXSystem::SyncFromPhysx()
 {
 	for (PhysicActor& actor : m_rigidBodies)
 	{
@@ -333,7 +338,7 @@ void PhysicSystem::SyncFromPhysx()
 	}
 }
 
-void PhysicSystem::DrawMeshCollider(physx::PxShape* shape, physx::PxRigidActor* actor, LibMath::Vector3 scale) const
+void PhysXSystem::DrawMeshCollider(physx::PxShape* shape, physx::PxRigidActor* actor, LibMath::Vector3 scale) const
 {
 	if (!shape || !actor)
 		return;
@@ -373,7 +378,7 @@ void PhysicSystem::DrawMeshCollider(physx::PxShape* shape, physx::PxRigidActor* 
 	}
 }
 
-void PhysicSystem::DrawTriangleMeshCollider32(
+void PhysXSystem::DrawTriangleMeshCollider32(
 	physx::PxTriangleMesh const* mesh, physx::PxTransform const& worldPose, LibMath::Vector3 const& scale) const
 {
 	DebugRenderer& debugRenderer = DebugRenderer::Get();
@@ -401,7 +406,7 @@ void PhysicSystem::DrawTriangleMeshCollider32(
 	}
 }
 
-void Apex::Physic::PhysicSystem::DrawTriangleMeshCollider16(
+void Apex::Physic::PhysXSystem::DrawTriangleMeshCollider16(
 	physx::PxTriangleMesh const* mesh, physx::PxTransform const& worldPose, LibMath::Vector3 const& scale) const
 {
 	DebugRenderer& debugRenderer = DebugRenderer::Get();
@@ -429,7 +434,7 @@ void Apex::Physic::PhysicSystem::DrawTriangleMeshCollider16(
 	}
 }
 
-void PhysicSystem::DrawConvexMeshCollider(
+void PhysXSystem::DrawConvexMeshCollider(
 	physx::PxConvexMesh const* mesh, physx::PxTransform const& worldPose, LibMath::Vector3 const& scale) const
 {
 	DebugRenderer& debugRenderer = DebugRenderer::Get();
@@ -457,7 +462,7 @@ void PhysicSystem::DrawConvexMeshCollider(
 	}
 }
 
-physx::PxMaterial* Apex::Physic::PhysicSystem::GetMaterial(Collider const& collider)
+physx::PxMaterial* Apex::Physic::PhysXSystem::GetMaterial(Collider const& collider)
 {
 	size_t id = collider.GetMatId();
 
@@ -468,7 +473,7 @@ physx::PxMaterial* Apex::Physic::PhysicSystem::GetMaterial(Collider const& colli
 	return m_physxMaterials.back();
 }
 
-physx::PxShape* PhysicSystem::CreateShapeBox(BoxCollider const& box)
+physx::PxShape* PhysXSystem::CreateShapeBox(BoxCollider const& box)
 {
 	physx::PxShape* shape = m_pxCtx.m_physics->createShape(physx::PxBoxGeometry(ToPxVec(box.GetHalfExtents())), *GetMaterial(box));
 
@@ -477,7 +482,7 @@ physx::PxShape* PhysicSystem::CreateShapeBox(BoxCollider const& box)
 	return shape;
 }
 
-physx::PxShape* PhysicSystem::CreateShapeCapsule(CapsuleCollider const& capsule)
+physx::PxShape* PhysXSystem::CreateShapeCapsule(CapsuleCollider const& capsule)
 {
 	float halfHeight = capsule.GetHalfHeight();
 	float radius = capsule.GetRadius();
@@ -492,7 +497,7 @@ physx::PxShape* PhysicSystem::CreateShapeCapsule(CapsuleCollider const& capsule)
 	return shape;
 }
 
-physx::PxShape* PhysicSystem::CreateShapeMesh(MeshCollider const& mesh, RigidBodyComponent const& rigidBody)
+physx::PxShape* PhysXSystem::CreateShapeMesh(MeshCollider const& mesh, RigidBodyComponent const& rigidBody)
 {
 	switch (mesh.GetMeshColliderType())
 	{
@@ -538,7 +543,7 @@ physx::PxShape* PhysicSystem::CreateShapeMesh(MeshCollider const& mesh, RigidBod
 }
 
 
-void PhysicSystem::CreateActorDynamic(physx::PxShape* shape, RigidBodyComponent& rigidBody)
+void PhysXSystem::CreateActorDynamic(physx::PxShape* shape, RigidBodyComponent& rigidBody)
 {
 	physx::PxTransform transform(ToPxVec(rigidBody.GetPosition()), ToPxQuat(rigidBody.GetRotation()));
 
@@ -563,7 +568,7 @@ void PhysicSystem::CreateActorDynamic(physx::PxShape* shape, RigidBodyComponent&
 	m_rigidBodies.push_back(actor);
 }
 
-void PhysicSystem::CreateActorStatic(physx::PxShape* shape, RigidBodyComponent& rigidBody)
+void PhysXSystem::CreateActorStatic(physx::PxShape* shape, RigidBodyComponent& rigidBody)
 {
 	physx::PxTransform transform(ToPxVec(rigidBody.GetPosition()), ToPxQuat(rigidBody.GetRotation()));
 
@@ -584,7 +589,7 @@ void PhysicSystem::CreateActorStatic(physx::PxShape* shape, RigidBodyComponent& 
 	m_rigidBodies.push_back(actor);
 }
 
-void PhysicSystem::CreateActorKinematic(physx::PxShape* shape, RigidBodyComponent& rigidBody)
+void PhysXSystem::CreateActorKinematic(physx::PxShape* shape, RigidBodyComponent& rigidBody)
 {
 	physx::PxTransform transform(ToPxVec(rigidBody.GetPosition()));
 
@@ -607,7 +612,7 @@ void PhysicSystem::CreateActorKinematic(physx::PxShape* shape, RigidBodyComponen
 	m_rigidBodies.push_back(actor);
 }
 
-void PhysicSystem::EditorSync()
+void PhysXSystem::EditorSync()
 {
 	for (PhysicActor& actor : m_rigidBodies)
 	{
@@ -621,7 +626,7 @@ void PhysicSystem::EditorSync()
 	}
 }
 
-void PhysicSystem::SyncToPhysx()
+void PhysXSystem::SyncToPhysx()
 {
 	for (PhysicActor& actor : m_rigidBodies)
 	{
@@ -654,7 +659,7 @@ void PhysicSystem::SyncToPhysx()
 	}
 }
 
-void PhysicSystem::ApplyForce(physx::PxRigidDynamic* body, Force force)
+void PhysXSystem::ApplyForce(physx::PxRigidDynamic* body, Force force)
 {
 	physx::PxVec3 pxForce = ToPxVec(force.m_force);
 	switch (force.m_type)
@@ -674,7 +679,7 @@ void PhysicSystem::ApplyForce(physx::PxRigidDynamic* body, Force force)
 	}
 }
 
-void PhysicSystem::DrawColliders()
+void PhysXSystem::DrawColliders()
 {
 	for (PhysicActor& actor : m_rigidBodies)
 	{
@@ -716,7 +721,7 @@ void PhysicSystem::DrawColliders()
 	}
 }
 
-physx::PxTriangleMesh* PhysicSystem::CookTriangleMesh(Apex::Resources::ResourceHandle<Model> const& model)
+physx::PxTriangleMesh* PhysXSystem::CookTriangleMesh(Apex::Resources::ResourceHandle<Model> const& model)
 {
 	std::vector<physx::PxVec3> allVertices;
 	std::vector<physx::PxU32>  allIndices;
@@ -759,7 +764,7 @@ physx::PxTriangleMesh* PhysicSystem::CookTriangleMesh(Apex::Resources::ResourceH
 	return m_pxCtx.m_physics->createTriangleMesh(readBuffer);
 }
 
-physx::PxConvexMesh* PhysicSystem::CookConvexMesh(Apex::Resources::ResourceHandle<Model> const& model)
+physx::PxConvexMesh* PhysXSystem::CookConvexMesh(Apex::Resources::ResourceHandle<Model> const& model)
 {
 	std::vector<physx::PxVec3> allVertices;
 
@@ -796,7 +801,7 @@ physx::PxConvexMesh* PhysicSystem::CookConvexMesh(Apex::Resources::ResourceHandl
 
 // SimulationCallback
 
-void PhysicSystem::SimulationCallback::onTrigger(physx::PxTriggerPair* pairs, physx::PxU32 count)
+void PhysXSystem::SimulationCallback::onTrigger(physx::PxTriggerPair* pairs, physx::PxU32 count)
 {
 	for (unsigned int i = 0; i < count; i++)
 	{

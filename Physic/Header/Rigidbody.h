@@ -2,7 +2,6 @@
 #define RIGIDBODY
 
 #include "LibMath/Transform.h"
-#include "Physic.h"
 #include "Component.h"
 #include "Object.h"
 

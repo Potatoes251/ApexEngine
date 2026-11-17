@@ -170,7 +170,7 @@ namespace Apex::Rendering
 		{
 			RigidBodyComponent* body = obj->GetComponent<RigidBodyComponent>();
 			if (body)
-				m_physics.RemoveActor(*body);
+				m_physics->RemoveActor(*body);
 
 			m_objects.erase(it);
 			MarkDirty();
@@ -206,7 +206,7 @@ namespace Apex::Rendering
 
 			if (character) 
 			{
-				character->SetPhysic(&m_physics);
+				character->SetPhysic(m_physics);
 			}
 
 			if (m_mainCamera) continue;
@@ -245,7 +245,7 @@ namespace Apex::Rendering
 
 	void Scene::FixedUpdate(float deltaTime_s)
 	{
-		m_physics.Update(deltaTime_s);
+		m_physics->Update(deltaTime_s);
 		for (auto& obj : m_objects)
 			obj->FixedUpdate(deltaTime_s);
 	}
@@ -302,7 +302,7 @@ namespace Apex::Rendering
 			{
 				dr.AddBox(vol->GetOwner()->GetGlobalPosition(), {}, vol->GetHalfExtents());
 			}
-			m_physics.DrawColliders();
+			m_physics->DrawColliders();
 			m_graph.DebugRender();
 		}
 	}
@@ -463,7 +463,7 @@ namespace Apex::Rendering
 
 			if (body && collider)
 			{
-				copy->m_physics.CreateActor(*collider, *body);
+				copy->m_physics->CreateActor(*collider, *body);
 			}
 
 			newObj->SetOnChangedCallback([this]()

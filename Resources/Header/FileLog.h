@@ -1,7 +1,7 @@
 #ifndef FILE_LOG
 #define FILE_LOG
 
-#include "ISink.h"
+#include "ILogger.h"
 
 #include <fstream>
 #include <mutex>

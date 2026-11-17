@@ -1,7 +1,7 @@
 #include "Object.h"
 
 #include "../../Physic/Header/Rigidbody.h"
-#include "../../Physic/Header/Physic.h"
+#include "../../Physic/Header/IPhysics.h"
 
 #include "Log.h"
 
@@ -285,13 +285,14 @@ Apex::Component* Object::GetComponent(size_t id)
 	return nullptr;
 }
 
-void Object::RemoveComponent(Component* compToRemove, Physic::PhysicSystem* phys)
+void Object::RemoveComponent(Component* compToRemove, std::weak_ptr<Apex::Physic::IPhysics> physics)
 {
 	for (size_t i = 0; i < m_components.size(); i++)
 	{
 		if (m_components[i].get() == compToRemove)
 		{
 			Physic::RigidBodyComponent* rb = dynamic_cast<Physic::RigidBodyComponent*>(m_components[i].get());
+			std::shared_ptr<Apex::Physic::IPhysics> phys = physics.lock();
 
 			if (rb && phys)
 				phys->RemoveActor(*rb);
@@ -306,7 +307,7 @@ void Object::RemoveComponent(Component* compToRemove, Physic::PhysicSystem* phys
 	}
 }
 
-void Object::RemoveComponent(size_t compId, Physic::PhysicSystem* phys)
+void Object::RemoveComponent(size_t compId, std::weak_ptr<Apex::Physic::IPhysics> physics)
 {
 	for (size_t i = 0; i < m_components.size(); i++)
 	{
@@ -314,6 +315,7 @@ void Object::RemoveComponent(size_t compId, Physic::PhysicSystem* phys)
 		{
 			m_components[i]->m_owner = nullptr;
 			Physic::RigidBodyComponent* rb = dynamic_cast<Physic::RigidBodyComponent*>(m_components[i].get());
+			std::shared_ptr<Apex::Physic::IPhysics> phys = physics.lock();
 
 			if (rb && phys)
 				phys->RemoveActor(*rb);

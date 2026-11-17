@@ -1,7 +1,7 @@
 #ifndef CONSOLE
 #define CONSOLE
 
-#include "ISink.h"
+#include "ILogger.h"
 
 #include <vector>
 #include <mutex>

@@ -12,7 +12,7 @@ namespace Apex::Physic
 	class RigidBodyComponent; 
 	class CapsuleCollider;
 	class WaterVolume;
-	class PhysicSystem;
+	class IPhysics;
 
 	struct HitResult;
 }
@@ -27,7 +27,7 @@ namespace Apex::Controller
 		CharacterController& operator=(CharacterController const& other) = default;
 		~CharacterController() = default;
 
-		void SetPhysic(Physic::PhysicSystem* physic) { m_physic = physic; }
+		void SetPhysic(std::weak_ptr<Physic::IPhysics> physic) { m_physic = physic; }
 		void SetSpeed(float speed) { m_speed = speed; }
 		void SetRotationSpeed(float speed) { m_rotationSpeed = speed; }
 		void SetGroundedDistance(float groundedDistance) { m_groundedDistance = groundedDistance; }
@@ -74,13 +74,13 @@ namespace Apex::Controller
 
 		std::vector<Physic::WaterVolume*> GetWaterVolumes() const;
 
-		Physic::PhysicSystem*		m_physic = nullptr;
-		Physic::RigidBodyComponent* m_body = nullptr;
-		Physic::CapsuleCollider*	m_collider = nullptr;
-		LibMath::Vector3			m_moveInput;
-		LibMath::Vector3			m_velocity;
-		LibMath::Vector3			m_previousPos;
-		float						m_verticalVelocity = 0.f;
+		std::weak_ptr<Physic::IPhysics>	m_physic;
+		Physic::RigidBodyComponent*		m_body = nullptr;
+		Physic::CapsuleCollider*		m_collider = nullptr;
+		LibMath::Vector3				m_moveInput;
+		LibMath::Vector3				m_velocity;
+		LibMath::Vector3				m_previousPos;
+		float							m_verticalVelocity = 0.f;
 
 		LibMath::Radian m_targetYaw;
 

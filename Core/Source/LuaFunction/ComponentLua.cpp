@@ -75,7 +75,7 @@ int Apex::Comp::Lua_AddComponent(lua_State* L)
     const char* compType = luaL_checkstring(L, 2);
 
     Application* app = Application::Get();
-    Apex::Physic::PhysicSystem* physicSystem = (app && app->GetScene()) ? app->GetScene()->GetPhysic() : nullptr;
+    std::shared_ptr<Apex::Physic::IPhysics> physicSystem = (app && app->GetScene()) ? app->GetScene()->GetPhysic().lock() : std::shared_ptr<Apex::Physic::IPhysics>();
 	Apex::Resources::ResourceManager* resourceManager = app ? app->GetResourceManager() : nullptr;
 
     if (!obj || !compType) return 0;

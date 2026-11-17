@@ -2,6 +2,7 @@
 #define PHYSIC
 
 #include <PxPhysicsAPI.h>
+#include "IPhysics.h"
 
 #include "LibMath/Vector/Vector3.h"
 #include "LibMath/Quaternion.h"
@@ -17,8 +18,6 @@
 
 namespace Apex::Physic
 {
-	inline LibMath::Vector3 GRAVITY = { 0.f, -9.81f, 0.f };
-
 	class BoxCollider;
 	class MeshCollider;
 	class CapsuleCollider;
@@ -31,45 +30,35 @@ namespace Apex::Physic
 		RigidBodyComponent* m_owner;
 	};
 
-	struct HitResult
-	{
-		size_t				m_objId;
-		size_t				m_colliderId;
-		size_t				m_bodyId;
-		LibMath::Vector3	m_position;
-		LibMath::Vector3	m_normal;
-		float				m_distance;
-	};
-
-	class PhysicSystem
+	class PhysXSystem : public IPhysics
 	{
 	public:
-		PhysicSystem();
-		PhysicSystem(PhysicSystem const&) = delete;
-		PhysicSystem& operator=(PhysicSystem const&) = delete;
+		PhysXSystem();
+		PhysXSystem(PhysXSystem const&) = delete;
+		PhysXSystem& operator=(PhysXSystem const&) = delete;
 
-		~PhysicSystem();
+		~PhysXSystem() override;
 
-		void			CreateActor(Collider const& collider, RigidBodyComponent& rigidBody);
-		void			RemoveActor(RigidBodyComponent const& rigidbody);
+		void			CreateActor(Collider const& collider, RigidBodyComponent& rigidBody) override;
+		void			RemoveActor(RigidBodyComponent const& rigidbody) override;
 
-		bool			Raycast(HitResult& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance, bool onlyStatic = false);
-		bool			Raycast(std::vector<HitResult>& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance);
-		bool			Sweep(HitResult& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, Collider const& collider, float distance);
-		bool			Sweep(std::vector<HitResult>& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, Collider const& collider, float distance);
+		bool			Raycast(HitResult& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance, bool onlyStatic = false) override;
+		bool			Raycast(std::vector<HitResult>& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, float distance) override;
+		bool			Sweep(HitResult& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, Collider const& collider, float distance) override;
+		bool			Sweep(std::vector<HitResult>& hit_out, LibMath::Vector3 position, LibMath::Vector3 direction, Collider const& collider, float distance) override;
 
 		// should be called inside a fixed update
-		void	Update(float deltaTime_s);
+		void	Update(float deltaTime_s) override;
 
-		void	DrawColliders();
-		void	EditorSync();
+		void	DrawColliders() override;
+		void	EditorSync() override;
 
 	private:
 		// class to get the events callback for physic interaction
 		class SimulationCallback : public physx::PxSimulationEventCallback
 		{
 		public:
-			SimulationCallback(PhysicSystem* system) : m_system(system) {}
+			SimulationCallback(PhysXSystem* system) : m_system(system) {}
 			~SimulationCallback() = default;
 
 			void onConstraintBreak(physx::PxConstraintInfo* constraints, physx::PxU32 count) override {}
@@ -81,7 +70,7 @@ namespace Apex::Physic
 			void onAdvance(physx::PxRigidBody const* const* bodyBuffer, physx::PxTransform const* poseBuffer, physx::PxU32 const count) override {}
 
 		private:
-			PhysicSystem* m_system; // back-pointer to the wrapper
+			PhysXSystem* m_system; // back-pointer to the wrapper
 		};
 
 		struct PhysXContext

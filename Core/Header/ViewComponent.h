@@ -2,8 +2,9 @@
 #define VIEW_COMPONENT
 
 #include <memory>
+
 #include "Component.h"
-#include "Physic.h"
+#include "IPhysics.h"
 #include "LibMath/Vector/Vector3.h"
 
 namespace Apex::Perception
@@ -12,7 +13,7 @@ namespace Apex::Perception
 	{
 	public:
 		ViewComponent() = delete;
-		ViewComponent(Apex::Physic::PhysicSystem* physic, float range, float horizontalFov, float verticalFov, int horizontalRays, int verticalRays);
+		ViewComponent(std::weak_ptr<Physic::IPhysics> physic, float range, float horizontalFov, float verticalFov, int horizontalRays, int verticalRays);
 		~ViewComponent() = default;
 		ViewComponent(const ViewComponent& other);
 		ViewComponent& operator=(const ViewComponent& other) = default;
@@ -46,11 +47,11 @@ namespace Apex::Perception
 		int		m_horizontalRays = 10;
 		int		m_verticalRays = 10;
 
-		std::vector<LibMath::Vector3>		m_localDirections;
+		std::vector<LibMath::Vector3>	m_localDirections;
 
-		std::vector<Apex::Physic::HitResult>	m_hits;
+		std::vector<Physic::HitResult>	m_hits;
 
-		Apex::Physic::PhysicSystem*		m_physicSystem = nullptr;
+		std::weak_ptr<Physic::IPhysics>	m_physicSystem;
 	};
 }
 

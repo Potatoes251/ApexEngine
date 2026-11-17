@@ -2,7 +2,7 @@
 
 #include "Waypoint.h"
 
-#include "Physic.h"
+#include "IPhysics.h"
 #include "DebugRenderer.h"
 
 #include "Log.h"
@@ -17,8 +17,11 @@
 
 using namespace Apex::Pathfinding;
 
-void WaypointGraph::GenerateGraph(std::string const& path, Physic::PhysicSystem* physic, NavGenVolume* param)
+void WaypointGraph::GenerateGraph(std::string const& path, std::weak_ptr<Physic::IPhysics> physic, NavGenVolume* param)
 {
+	std::shared_ptr<Physic::IPhysics> phys = physic.lock();
+	if (!phys) return;
+
 	m_path = path;
 	m_waypoints.clear();
 	m_nextId = 0;
@@ -32,7 +35,7 @@ void WaypointGraph::GenerateGraph(std::string const& path, Physic::PhysicSystem*
 		for (float z = min[2]; z < max[2]; z += param->m_spacing)
 		{
 			Physic::HitResult hit;
-			if (physic->Raycast(hit, { x, param->m_genHeight, z }, LibMath::Vector3::down(), rayDistance, true))
+			if (phys->Raycast(hit, { x, param->m_genHeight, z }, LibMath::Vector3::down(), rayDistance, true))
 			{
 				AddWaypoint(hit.m_position);
 			}

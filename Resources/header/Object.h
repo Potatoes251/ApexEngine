@@ -21,7 +21,7 @@
 
 namespace Apex::Physic
 {
-	class PhysicSystem;
+	class IPhysics;
 	class Collider;
 }
 
@@ -104,8 +104,8 @@ namespace Apex::Data
 
 		Component* GetComponent(size_t id);
 
-		void RemoveComponent(Component* compToRemove, Apex::Physic::PhysicSystem* phys = nullptr);
-		void RemoveComponent(size_t compId, Apex::Physic::PhysicSystem* phys = nullptr);
+		void RemoveComponent(Component* compToRemove, std::weak_ptr<Apex::Physic::IPhysics> phys);
+		void RemoveComponent(size_t compId, std::weak_ptr<Apex::Physic::IPhysics> phys);
 
 		std::shared_ptr<Apex::SceneGraph::SceneNode> GetNode() const { return m_owner; }
 

@@ -2,6 +2,7 @@
 #include "ResourceHandle.h"
 #include "MeshRenderer.h"
 
+#include "IPhysics.h"
 #include "MeshCollider.h"
 #include "BoxCollider.h"
 #include "CapsuleCollider.h"
@@ -231,38 +232,40 @@ void ComponentsViewer::DrawPhysicsComponentsMenu()
 
 	if (rb && m_selectedObj->GetComponent<Collider>() == nullptr)
 	{
-		auto* mr = m_selectedObj->GetComponent<MeshRenderer>();
-		if (mr && m_gui->MenuItem("Mesh Collider"))
+		MeshRenderer* mr = m_selectedObj->GetComponent<MeshRenderer>();
+		std::shared_ptr<IPhysics> phys = m_scene->GetPhysic().lock();
+
+		if (phys && mr && m_gui->MenuItem("Mesh Collider"))
 		{
 			CommandManager::Get().Execute(std::make_unique<AddCompCommand>(m_selectedObj,
-				[this](Object* obj)
+				[this, phys](Object* obj)
 				{
 					Collider& comp = obj->AddComponent<MeshCollider>(
 						m_selectedObj->GetComponent<MeshRenderer>()->GetModel(),
 						MeshColliderType::Convex, false);
 
-					m_scene->GetPhysic()->CreateActor(comp, *obj->GetComponent<RigidBodyComponent>());
+					phys->CreateActor(comp, *obj->GetComponent<RigidBodyComponent>());
 					return comp.GetId();
 				}));
 		}
-		else if (m_gui->MenuItem("Box Collider"))
+		else if (phys && m_gui->MenuItem("Box Collider"))
 		{
 			CommandManager::Get().Execute(std::make_unique<AddCompCommand>(m_selectedObj,
-				[this](Object* obj)
+				[this, phys](Object* obj)
 				{
 					Collider& comp = obj->AddComponent<BoxCollider>(LibMath::Vector3(1.0f, 1.0f, 1.0f), false);
 
-					m_scene->GetPhysic()->CreateActor(comp, *obj->GetComponent<RigidBodyComponent>());
+					phys->CreateActor(comp, *obj->GetComponent<RigidBodyComponent>());
 					return comp.GetId();
 				}));
 		}
-		else if (m_gui->MenuItem("Capsule Collider"))
+		else if (phys && m_gui->MenuItem("Capsule Collider"))
 		{
 			CommandManager::Get().Execute(std::make_unique<AddCompCommand>(m_selectedObj,
-				[this](Object* obj)
+				[this, phys](Object* obj)
 				{
 					CapsuleCollider& comp = obj->AddComponent<CapsuleCollider>(0.5f, 0.2f, false);
-					m_scene->GetPhysic()->CreateActor(comp, *obj->GetComponent<RigidBodyComponent>());
+					phys->CreateActor(comp, *obj->GetComponent<RigidBodyComponent>());
 					return comp.GetId();
 				}));
 		}

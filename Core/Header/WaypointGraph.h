@@ -4,10 +4,11 @@
 #include <vector>
 #include <unordered_map>
 #include <string>
+#include <memory>
 
 #include "LibMath/Vector/Vector3.h"
 
-namespace Apex::Physic { class PhysicSystem; }
+namespace Apex::Physic { class IPhysics; }
 
 namespace Apex::Pathfinding
 {
@@ -25,7 +26,7 @@ namespace Apex::Pathfinding
 	public:
 		WaypointGraph() = default;
 
-		void GenerateGraph(std::string const& path, Physic::PhysicSystem* physic, NavGenVolume* param);
+		void GenerateGraph(std::string const& path, std::weak_ptr<Physic::IPhysics> physic, NavGenVolume* param);
 
 		void Load(std::string const& path);
 

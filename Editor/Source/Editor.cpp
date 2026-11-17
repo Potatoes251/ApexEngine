@@ -338,7 +338,11 @@ namespace Apex::Editor
         m_viewport->UpdateCamera(m_window.get());
 
         if (EditorState::Play != m_editorState)
-            m_app->GetScene()->GetPhysic()->EditorSync();
+        {
+            std::shared_ptr<Physic::IPhysics> phys = m_app->GetScene()->GetPhysic().lock();
+            if (phys)
+                phys->EditorSync();
+        }
 
         switch (m_editorState)
         {

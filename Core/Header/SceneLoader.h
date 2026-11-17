@@ -3,7 +3,7 @@
 
 #include "Rigidbody.h"
 #include "MeshCollider.h"
-#include "Physic.h"
+#include "IPhysics.h"
 
 #include "SerializationParser.h"
 #include "Material.h"
@@ -28,7 +28,7 @@ namespace Apex::Serialization
     {
     public:
         SceneLoader(Resources::ResourceManager* resMgr, 
-            Apex::Physic::PhysicSystem* physics, 
+            std::weak_ptr<Apex::Physic::IPhysics> physics,
             Apex::Scripting::LuaManager* luaManager) 
             : m_resourceManager(resMgr), m_physics(physics), 
             m_luaManager(luaManager) {}
@@ -71,7 +71,7 @@ namespace Apex::Serialization
         Apex::Resources::ResourceHandle<Shader> GetShaderHandle(const std::string& path);
 
         Apex::Resources::ResourceManager* m_resourceManager;
-        Apex::Physic::PhysicSystem* m_physics;
+        std::weak_ptr<Apex::Physic::IPhysics> m_physics;
         Apex::Scripting::LuaManager* m_luaManager;
 
         std::unordered_map<size_t, Apex::Data::Object*> m_objectsById;

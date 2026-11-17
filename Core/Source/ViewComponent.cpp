@@ -9,7 +9,7 @@ using namespace Apex::Perception;
 using namespace Apex::Physic;
 using namespace Apex;
 
-ViewComponent::ViewComponent(PhysicSystem* physic, float range, float horizontalFov, float verticalFov, int horizontalRays, int verticalRays) :
+ViewComponent::ViewComponent(std::weak_ptr<Physic::IPhysics> physic, float range, float horizontalFov, float verticalFov, int horizontalRays, int verticalRays) :
 	m_physicSystem(physic), m_range(range),
 	m_horizontalFov(horizontalFov), m_verticalFov(verticalFov),
 	m_horizontalRays(horizontalRays), m_verticalRays(verticalRays) {}
@@ -138,7 +138,9 @@ void ViewComponent::CastRay(const LibMath::Vector3& origin, const LibMath::Vecto
 {
 	std::vector<HitResult> hits;
 
-	if (m_physicSystem->Raycast(hits, origin, dir, m_range))
+	std::shared_ptr<IPhysics> phys = m_physicSystem.lock();
+
+	if (phys && phys->Raycast(hits, origin, dir, m_range))
 	{
 		for (HitResult& hit : hits)
 		{
