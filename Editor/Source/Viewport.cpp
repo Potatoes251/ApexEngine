@@ -6,17 +6,17 @@
 #include "Command/TransformCommand.h"
 #include "Command/SetValCommand.h"
 #include "CommandManager.h"
+#include "WaypointGraph.h"
 #include "InputSystem.h"
+#include "EditorIcon.h"
 #include "Hierarchy.h"
+#include "Waypoint.h"
 #include "Editor.h"
 #include "Window.h"
 #include "Scene.h"
 #include "RHI.h"
 #include "Hud.h"
-#include "EditorIcon.h"
 
-#include "WaypointGraph.h"
-#include "Waypoint.h"
 
 using namespace Apex::Data;
 

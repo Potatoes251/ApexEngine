@@ -1,5 +1,5 @@
 #include "SceneGraph.h"
-#include "../../Resources/Header/Object.h"
+#include "../../Resources/Header/Public/Object.h"
 
 using namespace Apex::SceneGraph;
 using namespace Apex::Data;

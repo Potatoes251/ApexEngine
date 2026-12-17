@@ -43,14 +43,12 @@ target_include_directories(${EXE_NAME}
 
 # ---- Link libraries ----
 target_link_libraries(${EXE_NAME}
-    PRIVATE Glad
+    PRIVATE STB
     PRIVATE GLFW
     PRIVATE ImGui
     PRIVATE IrrKlang
     PRIVATE FBX
-    PRIVATE PhysX
     PRIVATE LUA
-    PRIVATE opengl32
     PRIVATE user32 
     PRIVATE gdi32 
     PRIVATE shell32

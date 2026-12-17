@@ -1,7 +1,7 @@
 #include "Object.h"
 
-#include "../../Physic/Header/Rigidbody.h"
-#include "../../Physic/Header/IPhysics.h"
+#include "../../Physic/Header/Public/Rigidbody.h"
+#include "../../Physic/Header/Public/IPhysics.h"
 
 #include "Log.h"
 

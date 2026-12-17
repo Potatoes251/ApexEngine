@@ -29,6 +29,7 @@ target_include_directories(${CORE_NAME}
 
 # ---- Link libraries ----
 target_link_libraries(${CORE_NAME}
+    PRIVATE STB
     PRIVATE Glad
     PRIVATE GLFW
     PRIVATE ImGui

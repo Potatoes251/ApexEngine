@@ -3,6 +3,7 @@
 
 #include "Application.h"
 #include "Window.h"
+#include "UI.h"
 
 namespace Apex::Game
 {

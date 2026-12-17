@@ -13,17 +13,17 @@ source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${PROJECT_FILES})
 target_sources(${PHYS_NAME} PRIVATE ${PROJECT_FILES})
 
 target_include_directories(${PHYS_NAME} 
-	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Header
+	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Header/Public
+	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Header/Private
 	PRIVATE ${RESOURCES_INCLUDE_DIR}
 	PRIVATE ${LOW_INCLUDE_DIR}
 )
 
 target_include_directories(${PHYS_NAME} PRIVATE ${LIB_INCLUDE_DIR})
 target_link_libraries(${PHYS_NAME}
-    PRIVATE Glad
+    PRIVATE STB
     PRIVATE FBX
     PRIVATE PhysX
-    PRIVATE opengl32
     PRIVATE user32
     PRIVATE gdi32
     PRIVATE shell32
@@ -33,5 +33,5 @@ target_link_libraries(${PHYS_NAME}
 )
 set(PHYS_NAME ${PHYS_NAME} PARENT_SCOPE) #outer scope variable only
 
-set(PHYS_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Header PARENT_SCOPE)
+set(PHYS_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Header/Public PARENT_SCOPE)
 #This command sets the LIB_INCLUDE_DIR variable to the path of the 'include' directory

@@ -11,6 +11,7 @@
 #include "Gizmos.h"
 
 #include "FirstPersonCamera.h"
+#include "UI.h"
 
 namespace Apex::Data { class Object; }
 

@@ -4,11 +4,11 @@
 #include "LibMath/Vector/Vector3.h"
 #include "LibMath/Quaternion.h"
 
-#include "../../Resources/header/ComputeShader.h"
-#include "../../Resources/header/Mesh.h"
-#include "../../Resources/header/Model.h"
-#include "../../Resources/header/ResourceManager.h"
-#include "../../Resources/header/Component.h"
+#include "../../Resources/header/Public/ComputeShader.h"
+#include "../../Resources/header/Public/Mesh.h"
+#include "../../Resources/header/Public/Model.h"
+#include "../../Resources/header/Public/ResourceManager.h"
+#include "../../Resources/header/Public/Component.h"
 
 #include <memory>
 

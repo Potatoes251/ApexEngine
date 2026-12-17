@@ -4,6 +4,7 @@
 #include "Component.h"
 
 #include "LibMath/Vector/Vector3.h"
+#include "LibMath/Angle/Radian.h"
 
 namespace LibMath { class Transform; }
 

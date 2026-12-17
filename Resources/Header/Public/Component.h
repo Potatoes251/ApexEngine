@@ -1,8 +1,6 @@
 #ifndef COMPONENT
 #define COMPONENT
 
-#include "../../UI/Header/UI.h"
-
 #include <ostream>
 #include <vector>
 #include <variant>

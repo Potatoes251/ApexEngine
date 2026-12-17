@@ -1,6 +1,6 @@
 #include "ThirdPersonCamera.h"
 
-#include "../../Resources/Header/Object.h"
+#include "../../Resources/Header/Public/Object.h"
 
 #include "LibMath/Angle.h"
 #include "LibMath/Arithmetic.h"

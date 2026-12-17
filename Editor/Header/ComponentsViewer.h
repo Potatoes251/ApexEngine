@@ -16,7 +16,7 @@
 #include "Material.h"
 #include "ResourceManager.h"
 #include "ResourceHandle.h"
-#include "Physic.h"
+#include "IPhysics.h"
 #include "LuaManager.h"
 
 namespace Apex::Editor

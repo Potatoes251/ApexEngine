@@ -5,7 +5,7 @@
 #include "LibMath/Matrix/Matrix4.h"
 #include "LibMath/Arithmetic.h"
 
-#include "../../Resources/Header/Component.h"
+#include "../../Resources/Header/Public/Component.h"
 
 #include <array>
 

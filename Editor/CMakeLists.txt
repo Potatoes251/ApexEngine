@@ -43,6 +43,7 @@ target_include_directories(${EXE_EDITOR_NAME}
 
 # ---- Link libraries ----
 target_link_libraries(${EXE_EDITOR_NAME}
+    PRIVATE STB
     PRIVATE Glad
     PRIVATE GLFW
     PRIVATE ImGui

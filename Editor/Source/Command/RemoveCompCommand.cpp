@@ -2,7 +2,7 @@
 
 #include "Object.h"
 #include "Component.h"
-#include "Physic.h"
+#include "IPhysics.h"
 #include "Application.h"
 
 using namespace Apex::CtrlZ;

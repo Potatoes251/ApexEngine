@@ -2,7 +2,7 @@
 #define LOG_H
 
 
-#include "../../Resources/Header/LogSystem.h"
+#include "../../Resources/Header/Public/LogSystem.h"
 
 #define LOG(lvl, cat, msg, ...) Apex::LogSystem::Log(lvl, cat, msg, ##__VA_ARGS__)
 

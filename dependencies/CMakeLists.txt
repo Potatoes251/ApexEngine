@@ -3,6 +3,21 @@
 # ============================================
 
 # --------------------------------------------
+# STB
+# --------------------------------------------
+
+add_library(STB INTERFACE)
+
+target_include_directories(STB INTERFACE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/STB
+)
+
+set_target_properties(STB PROPERTIES
+    FOLDER "Dependencies"
+)
+
+
+# --------------------------------------------
 # GLAD (built from source)
 # --------------------------------------------
 

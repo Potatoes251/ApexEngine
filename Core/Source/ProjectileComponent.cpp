@@ -1,7 +1,7 @@
 #include "ProjectileComponent.h"
 
 #include "Object.h"
-#include "Physic.h"
+#include "IPhysics.h"
 #include "Log.h"
 
 using namespace Apex::Gameplay;

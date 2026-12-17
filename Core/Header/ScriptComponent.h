@@ -6,8 +6,6 @@
 
 #include <string>
 
-#include <lua.hpp>
-
 namespace Apex::Scripting
 {
     class ScriptComponent : public Component
