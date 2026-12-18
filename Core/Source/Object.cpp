@@ -1,8 +1,5 @@
 #include "Object.h"
 
-#include "../../Physic/Header/Public/Rigidbody.h"
-#include "../../Physic/Header/Public/IPhysics.h"
-
 #include "Log.h"
 
 using namespace Apex::Data;
@@ -75,17 +72,6 @@ void Object::SetId(size_t id)
 
 	if (m_nextId <= id)
 		m_nextId = ++id;
-}
-
-size_t Object::NewId()
-{
-	m_id = m_nextId++;
-	return m_id;
-}
-
-void Object::RemoveId()
-{
-	m_id = INVALID_ID;
 }
 
 void Object::SetLocalTransform(const LibMath::Transform& transform)
@@ -291,12 +277,6 @@ void Object::RemoveComponent(Component* compToRemove, std::weak_ptr<Apex::Physic
 	{
 		if (m_components[i].get() == compToRemove)
 		{
-			Physic::RigidBodyComponent* rb = dynamic_cast<Physic::RigidBodyComponent*>(m_components[i].get());
-			std::shared_ptr<Apex::Physic::IPhysics> phys = physics.lock();
-
-			if (rb && phys)
-				phys->RemoveActor(*rb);
-
 			m_components.erase(m_components.begin() + i);
 
 			OnChanged();
@@ -314,11 +294,6 @@ void Object::RemoveComponent(size_t compId, std::weak_ptr<Apex::Physic::IPhysics
 		if (m_components[i] && m_components[i]->GetId() == compId)
 		{
 			m_components[i]->m_owner = nullptr;
-			Physic::RigidBodyComponent* rb = dynamic_cast<Physic::RigidBodyComponent*>(m_components[i].get());
-			std::shared_ptr<Apex::Physic::IPhysics> phys = physics.lock();
-
-			if (rb && phys)
-				phys->RemoveActor(*rb);
 
 			m_components.erase(m_components.begin() + i);
 

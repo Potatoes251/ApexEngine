@@ -1,5 +1,7 @@
 #include "Rigidbody.h"
 
+#include "IPhysics.h"
+
 using namespace Apex;
 using namespace Apex::Physic;
 
@@ -16,6 +18,7 @@ RigidBodyComponent::RigidBodyComponent(RigidBodyComponent const& other)
 	m_lockRotationX = other.m_lockRotationX;
 	m_lockRotationY = other.m_lockRotationY;
 	m_lockRotationZ = other.m_lockRotationZ;
+	m_physics = other.m_physics;
 }
 
 RigidBodyComponent& RigidBodyComponent::operator=(RigidBodyComponent const& other)
@@ -25,7 +28,15 @@ RigidBodyComponent& RigidBodyComponent::operator=(RigidBodyComponent const& othe
 	m_lockRotationX = other.m_lockRotationX;
 	m_lockRotationY = other.m_lockRotationY;
 	m_lockRotationZ = other.m_lockRotationZ;
+	m_physics = other.m_physics;
 	return *this;
+}
+
+RigidBodyComponent::~RigidBodyComponent()
+{
+	std::shared_ptr<IPhysics> phys = m_physics.lock();
+
+	if (phys) phys->RemoveActor(*this);
 }
 
 std::unique_ptr<Apex::Component> RigidBodyComponent::Clone()

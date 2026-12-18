@@ -9,7 +9,6 @@ RemoveObjectCommand::RemoveObjectCommand(Data::Object* target, addObjectFunc add
 {
 	m_targetId = target->GetId();
 	m_savedObject = target->Clone();
-	m_savedObject->RemoveId();
 	m_addObjectFunc = addObjectFunc;
 	m_destroyFunc = destroyFunc;
 }

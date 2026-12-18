@@ -461,6 +461,8 @@ namespace Apex::Rendering
 			RigidBodyComponent* body = newObj->GetComponent<RigidBodyComponent>();
 			Collider* collider = newObj->GetComponent<Collider>();
 
+			if (body) body->SetPhysics(copy->m_physics);
+
 			if (body && collider)
 			{
 				copy->m_physics->CreateActor(*collider, *body);

@@ -41,9 +41,6 @@ namespace Apex::Data
 
 		size_t			GetId() const { return m_id; }
 		void			SetId(size_t id);
-		size_t			NewId();
-		// set id to INVALID_ID
-		void			RemoveId();
 
 		std::string const&	GetName() const { return m_name; }
 		void			SetName(std::string name);

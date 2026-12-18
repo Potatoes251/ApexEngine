@@ -216,19 +216,23 @@ void ComponentsViewer::DrawRenderComponentsMenu()
 
 void ComponentsViewer::DrawPhysicsComponentsMenu()
 {
-	if (m_selectedObj->GetComponent<RigidBodyComponent>() == nullptr &&
+	RigidBodyComponent* rb =
+		m_selectedObj->GetComponent<RigidBodyComponent>();
+
+	if (rb == nullptr &&
 		m_gui->MenuItem("Rigidbody"))
 	{
+		std::weak_ptr<IPhysics> phys = m_scene->GetPhysic();
+
 		CommandManager::Get().Execute(std::make_unique<AddCompCommand>(m_selectedObj,
-			[](Object* obj)
+			[phys](Object* obj)
 			{
-				Component* comp = &obj->AddComponent<RigidBodyComponent>(1.0f);
+				RigidBodyComponent* comp = &obj->AddComponent<RigidBodyComponent>(1.0f);
+				comp->SetPhysics(phys);
+
 				return comp->GetId();
 			}));
 	}
-
-	RigidBodyComponent* rb =
-		m_selectedObj->GetComponent<RigidBodyComponent>();
 
 	if (rb && m_selectedObj->GetComponent<Collider>() == nullptr)
 	{

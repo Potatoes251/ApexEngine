@@ -295,6 +295,7 @@ void SceneLoader::ParseRigidBody(Data::Object* obj, SerialParser& parser)
     float mass = parser.ParseFloat();
 
     auto& comp = obj->AddComponent<Apex::Physic::RigidBodyComponent>(mass, StringToBodyType(type));
+    comp.SetPhysics(m_physics);
     comp.SetEnabled(enabled);
 }
 

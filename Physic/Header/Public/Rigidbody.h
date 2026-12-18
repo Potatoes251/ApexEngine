@@ -7,6 +7,8 @@
 
 namespace Apex::Physic
 {
+	class IPhysics;
+
 	enum class BodyType
 	{
 		Static,
@@ -35,7 +37,7 @@ namespace Apex::Physic
 		RigidBodyComponent(RigidBodyComponent const& other);
 		RigidBodyComponent& operator=(RigidBodyComponent const& other);
 
-		~RigidBodyComponent() = default;
+		~RigidBodyComponent();
 
 		std::unique_ptr<Apex::Component>	Clone() override;
 
@@ -49,6 +51,7 @@ namespace Apex::Physic
 		LibMath::Vector3			GetPosition() const { return GetOwner()->GetGlobalTransform().getPosition(); }
 		LibMath::Vector3			GetScale() const { return GetOwner()->GetGlobalTransform().getScale(); }
 		std::vector<Force> const&	GetForces() const { return m_pendingForces; }
+
 		// must be called in fixed update
 		// force is ignored on a body that is not Dynamic
 		void						AddForce(Force newForce) { m_pendingForces.push_back(newForce); }
@@ -60,16 +63,21 @@ namespace Apex::Physic
 		void SetPosition(LibMath::Vector3 pos);
 		void SetScale(LibMath::Vector3 scale);
 
+		void SetPhysics(std::weak_ptr<IPhysics> phys) { m_physics = phys; }
+
 		void Serialize(std::ostream& out) const override;
 
 		bool m_lockRotationX = false;
 		bool m_lockRotationY = false;
 		bool m_lockRotationZ = false;
 	private:
+		std::vector<Force> m_pendingForces;
+
+		std::weak_ptr<IPhysics> m_physics;
+
 		BodyType			m_bodyType;
 		float				m_mass;
 
-		std::vector<Force> m_pendingForces;
 	};
 }
 
