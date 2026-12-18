@@ -47,7 +47,7 @@ add_subdirectory(LowRenderer)
 add_subdirectory(Resources)
 add_subdirectory(UI)
 add_subdirectory(Physic)
-add_subdirectory(Core)
+add_subdirectory(Engine)
 add_subdirectory(Game)
 add_subdirectory(Editor)
 

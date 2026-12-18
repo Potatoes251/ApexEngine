@@ -38,7 +38,7 @@ target_include_directories(${EXE_EDITOR_NAME}
     PRIVATE ${RESOURCES_INCLUDE_DIR}
     PRIVATE ${UI_INCLUDE_DIR}
     PRIVATE ${PHYS_INCLUDE_DIR}
-    PRIVATE ${CORE_INCLUDE_DIR}
+    PRIVATE ${ENGINE_INCLUDE_DIR}
 )
 
 # ---- Link libraries ----
@@ -60,7 +60,7 @@ target_link_libraries(${EXE_EDITOR_NAME}
     PRIVATE ${LOW_NAME}
     PRIVATE ${UI_NAME}
     PRIVATE ${PHYS_NAME}
-    PRIVATE ${CORE_NAME}
+    PRIVATE ${ENGINE_NAME}
 )
 
 add_dependencies(${EXE_EDITOR_NAME} ${EXE_NAME})
