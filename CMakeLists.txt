@@ -43,6 +43,7 @@ add_custom_target(Assets SOURCES
 
 add_subdirectory(Dependencies)
 add_subdirectory(LibMath)
+add_subdirectory(Core)
 add_subdirectory(LowRenderer)
 add_subdirectory(Resources)
 add_subdirectory(UI)

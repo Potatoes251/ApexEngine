@@ -27,7 +27,7 @@ int Apex::Anim::Lua_Anim_Play(lua_State* L)
 
     if (!animator) 
     {
-        LOG_ERROR_CAT("Scripting", "couldnt get the animator in Animator::Play()");
+        LOG_ERROR_CAT("Scripting", "couldn't get the animator in Animator::Play()");
         return 0;
     }
 

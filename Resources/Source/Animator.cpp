@@ -216,7 +216,7 @@ void Animator::PlayBlendedInterpolated(int animationIndexA, int animationIndexB,
 	m_blendRatio = ratio;
 }
 
-void Animator::PlayeLayerBlend(int animationIndexA, int animationIndexB, int origine)
+void Animator::PlayLayerBlend(int animationIndexA, int animationIndexB, int origine)
 {
 	if (m_state == WaitingForLoadedResources)					//if the ressources are not already loaded 
 	{
@@ -274,14 +274,14 @@ void Animator::SetIKTargetPosition(int index, LibMath::Vector3 newTargetPosition
 	m_IKInstances[index].m_targetPosition = newTargetPosition;
 }
 
-void Animator::ActivateIKInstace(int index)
+void Animator::ActivateIKInstance(int index)
 {
 	if (index < 0 || index >= m_IKInstances.size()) return;
 
 	m_IKInstances[index].m_active = true;
 }
 
-void Animator::DeactivateIKInstace(int index)
+void Animator::DeactivateIKInstance(int index)
 {
 	if (index < 0 || index >= m_IKInstances.size()) return;
 
@@ -425,7 +425,7 @@ void Animator::SetPos(Matrix4& m, const LibMath::Vector3& p)
 	m[3][2] = p[2];	//z
 }
 
-void Animator::ApllyIKFabrik(vector<KeyFrame>& globalSkeleton, const IKInstance& ik)
+void Animator::ApplyIKFabrik(vector<KeyFrame>& globalSkeleton, const IKInstance& ik)
 {
 	if (!ik.m_active) return;
 
@@ -748,13 +748,13 @@ void Animator::PlayLayerBlendAnimation(float deltaTime)
 	ApplyOffset(globalSkeleton);
 }
 
-void Animator::ApllyIKInstances(vector<KeyFrame>& globalSkeleton)
+void Animator::ApplyIKInstances(vector<KeyFrame>& globalSkeleton)
 {
 	for (const IKInstance& instance : m_IKInstances)
 	{
 		if (instance.m_active)
 		{
-			ApllyIKFabrik(globalSkeleton, instance);
+			ApplyIKFabrik(globalSkeleton, instance);
 		}
 	}
 }

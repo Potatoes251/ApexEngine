@@ -15,6 +15,7 @@ target_sources(${UI_NAME} PRIVATE ${PROJECT_FILES})
 target_include_directories(${UI_NAME} 
 	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Header/Public
 	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Header/Private
+	PRIVATE ${CORE_INCLUDE_DIR}
 )
 
 target_include_directories(${UI_NAME} PRIVATE ${LIB_INCLUDE_DIR})
@@ -25,8 +26,7 @@ target_link_libraries(${UI_NAME}
     PRIVATE gdi32
     PRIVATE shell32
     PRIVATE ${LIB_NAME}
-    PRIVATE ${RESOURCES_NAME}
-    PRIVATE ${LOW_NAME}
+    PRIVATE ${CORE_NAME}
 )
 set(UI_NAME ${UI_NAME} PARENT_SCOPE) #outer scope variable only
 

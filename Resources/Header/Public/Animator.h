@@ -4,11 +4,11 @@
 #include "LibMath/Vector/Vector3.h"
 #include "LibMath/Quaternion.h"
 
-#include "../../Resources/header/Public/ComputeShader.h"
-#include "../../Resources/header/Public/Mesh.h"
-#include "../../Resources/header/Public/Model.h"
-#include "../../Resources/header/Public/ResourceManager.h"
-#include "../../Resources/header/Public/Component.h"
+#include "ComputeShader.h"
+#include "Mesh.h"
+#include "Model.h"
+#include "ResourceManager.h"
+#include "Component.h"
 
 #include <memory>
 
@@ -55,16 +55,17 @@ namespace Apex::Rendering
 		void PlayCrossFadeInterpolated(int animationIndexA, int animationIndexB, float crossfadeTime);	//PlayCrossFadeAnimInterpolated
 		void PlayBlended(int animationIndexA, int animationIndexB, float ratio);						//PlayBlendSpaceAnim
 		void PlayBlendedInterpolated(int animationIndexA, int animationIndexB, float ratio);			//PlayBlendSpaceAnimInterpolated
-		void PlayeLayerBlend(int animationIndexA, int animationIndexB, int origine);					//PlayLayerBlendSpaceAnim
+		void PlayLayerBlend(int animationIndexA, int animationIndexB, int origine);					//PlayLayerBlendSpaceAnim
 
 		//IK
 		int  AddIKInstance(int endBoneIndex, int chainLength);	//chainLength don't include endBone
 		void SetIKTargetPosition(int index, LibMath::Vector3 newTargetPosition);
-		void ActivateIKInstace(int index);
-		void DeactivateIKInstace(int index);
+		void ActivateIKInstance(int index);
+		void DeactivateIKInstance(int index);
 
 		//gpu
 		void SendSkeletonMatrixToGPU(const ResourceHandle<ComputeShader>& shader);
+
 	private:
 		struct IKInstance
 		{
@@ -104,7 +105,7 @@ namespace Apex::Rendering
 
 		LibMath::Vector3 GetPos(Matrix4& m);
 		void SetPos(Matrix4& m, const LibMath::Vector3& p);
-		void ApllyIKFabrik(vector<KeyFrame>& globalSkeleton, const IKInstance& ik);
+		void ApplyIKFabrik(vector<KeyFrame>& globalSkeleton, const IKInstance& ik);
 
 		//animations
 		void PlaySingleAnimation(float deltaTime);						//Play_single_animation
@@ -116,7 +117,7 @@ namespace Apex::Rendering
 		void PlayLayerBlendAnimation(float deltaTime);					//Play_layer_blend_space_animation
 
 		//IK
-		void ApllyIKInstances(vector<KeyFrame>& globalSkeleton);
+		void ApplyIKInstances(vector<KeyFrame>& globalSkeleton);
 
 
 		vector<Matrix4>			m_skeletonMatrix;
