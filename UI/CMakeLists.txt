@@ -19,7 +19,6 @@ target_include_directories(${UI_NAME}
 
 target_include_directories(${UI_NAME} PRIVATE ${LIB_INCLUDE_DIR})
 target_link_libraries(${UI_NAME}
-    PRIVATE STB
     PRIVATE ImGui
     PRIVATE user32
     PRIVATE gdi32

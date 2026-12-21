@@ -38,11 +38,7 @@ target_include_directories(${EXE_EDITOR_NAME}
 target_link_libraries(${EXE_EDITOR_NAME}
     PRIVATE STB
     PRIVATE Glad
-    PRIVATE GLFW
-    PRIVATE ImGui
-    PRIVATE IrrKlang
     PRIVATE FBX
-    PRIVATE PhysX
     PRIVATE LUA
     PRIVATE opengl32
     PRIVATE user32 

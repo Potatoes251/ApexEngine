@@ -36,11 +36,6 @@ target_include_directories(${EXE_NAME}
 
 # ---- Link libraries ----
 target_link_libraries(${EXE_NAME}
-    PRIVATE STB
-    PRIVATE GLFW
-    PRIVATE ImGui
-    PRIVATE IrrKlang
-    PRIVATE FBX
     PRIVATE LUA
     PRIVATE user32 
     PRIVATE gdi32 

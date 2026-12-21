@@ -16,9 +16,6 @@ public:
 	// regular loading use custom files
 
 	static void Load(std::string const& path, Model& model);
-	// force skip custom file and overwrite them
-	
-	static void Import(std::string const& path);
 
 private:
 	static bool IsBinFile(std::string const& extension);

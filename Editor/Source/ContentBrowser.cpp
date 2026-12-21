@@ -3,7 +3,7 @@
 #include "EditorIcon.h"
 
 #include "ThreadPool.h"
-#include "MeshLoader.h"
+#include "MeshImporter.h"
 
 #include "Log.h"
 
@@ -414,7 +414,8 @@ namespace Apex::Editor
             {
                 if (isMesh)
                 {
-                    Core::ThreadPool::Get().Enqueue(&MeshLoader::Import, src.string());
+                    std::shared_ptr<MeshImporter> meshImporter = std::make_shared<MeshImporter>();
+                    Core::ThreadPool::Get().Enqueue(&MeshImporter::Import, meshImporter, src.string());
                     hasMeshImport = true;
                 }
                 continue;
@@ -435,7 +436,8 @@ namespace Apex::Editor
             {
                 if (isMesh)
                 {
-                    Core::ThreadPool::Get().Enqueue(&MeshLoader::Import, target.string());
+                    std::shared_ptr<MeshImporter> meshImporter = std::make_shared<MeshImporter>();
+                    Core::ThreadPool::Get().Enqueue(&MeshImporter::Import, meshImporter, target.string());
                     hasMeshImport = true;
                 }
                 anyChange = true;

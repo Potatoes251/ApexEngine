@@ -30,7 +30,7 @@ public:
 
 	static void EnsureManager();
 
-	bool Import(std::string const& path, Model& model, std::vector<MaterialImportData>& materials);
+	bool Import(std::string const& path);
 
 private:
 	bool		ImportFbx(std::string const& path, Model& model, std::vector<MaterialImportData>& materials);

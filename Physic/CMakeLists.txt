@@ -22,8 +22,6 @@ target_include_directories(${PHYS_NAME}
 )
 
 target_link_libraries(${PHYS_NAME}
-    PRIVATE STB
-    PRIVATE FBX
     PRIVATE PhysX
     PRIVATE user32
     PRIVATE gdi32

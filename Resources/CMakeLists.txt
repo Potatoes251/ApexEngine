@@ -23,9 +23,6 @@ target_include_directories(${RESOURCES_NAME}
 
 target_link_libraries(${RESOURCES_NAME}
     PRIVATE STB
-    PRIVATE Glad
-    PRIVATE FBX
-    PRIVATE opengl32
     PRIVATE user32
     PRIVATE gdi32
     PRIVATE shell32
