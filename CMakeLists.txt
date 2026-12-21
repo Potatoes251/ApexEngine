@@ -1,3 +1,7 @@
+# -----------------------------------
+# Mother CMakeLists.txt
+# -----------------------------------
+
 cmake_minimum_required(VERSION 3.24 FATAL_ERROR) # for PATH_EQUAL
 
 set(CMAKE_CXX_STANDARD 20)
@@ -42,7 +46,15 @@ add_custom_target(Assets SOURCES
 )
 
 add_subdirectory(Dependencies)
-add_subdirectory(LibMath)
+
+include(FetchContent)
+FetchContent_Declare(
+    	LibMath
+    	GIT_REPOSITORY https://github.com/Potatoes251/LibMath.git
+    	GIT_TAG        master
+)
+FetchContent_MakeAvailable(LibMath)
+
 add_subdirectory(Core)
 add_subdirectory(LowRenderer)
 add_subdirectory(Resources)

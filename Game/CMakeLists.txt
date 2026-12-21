@@ -32,13 +32,6 @@ target_link_options(${EXE_NAME} PRIVATE ${SUBSYSTEM_LINKER_OPTIONS})
 # ---- Include directories ----
 target_include_directories(${EXE_NAME}
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/header
-    PRIVATE ${LIB_INCLUDE_DIR}
-    PRIVATE ${CORE_INCLUDE_DIR}
-    PRIVATE ${LOW_INCLUDE_DIR}
-    PRIVATE ${RESOURCES_INCLUDE_DIR}
-    PRIVATE ${UI_INCLUDE_DIR}
-    PRIVATE ${PHYS_INCLUDE_DIR}
-    PRIVATE ${ENGINE_INCLUDE_DIR}
 )
 
 # ---- Link libraries ----
@@ -52,12 +45,6 @@ target_link_libraries(${EXE_NAME}
     PRIVATE user32 
     PRIVATE gdi32 
     PRIVATE shell32
-    PRIVATE ${LIB_NAME}
-    PRIVATE ${CORE_NAME}
-    PRIVATE ${RESOURCES_NAME}
-    PRIVATE ${LOW_NAME}
-    PRIVATE ${UI_NAME}
-    PRIVATE ${PHYS_NAME}
     PRIVATE ${ENGINE_NAME}
 )
 

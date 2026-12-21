@@ -19,13 +19,7 @@ target_sources(${ENGINE_NAME} PRIVATE ${PROJECT_FILES})
 
 # ---- Include directories ----
 target_include_directories(${ENGINE_NAME}
-    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/header
-    PRIVATE ${LIB_INCLUDE_DIR}
-    PRIVATE ${CORE_INCLUDE_DIR}
-    PRIVATE ${LOW_INCLUDE_DIR}
-    PRIVATE ${RESOURCES_INCLUDE_DIR}
-    PRIVATE ${UI_INCLUDE_DIR}
-    PRIVATE ${PHYS_INCLUDE_DIR}
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/header
 )
 
 # ---- Link libraries ----
@@ -42,14 +36,11 @@ target_link_libraries(${ENGINE_NAME}
     PRIVATE user32 
     PRIVATE gdi32 
     PRIVATE shell32
-    PRIVATE ${LIB_NAME}
-    PRIVATE ${CORE_NAME}
-    PRIVATE ${RESOURCES_NAME}
-    PRIVATE ${LOW_NAME}
-    PRIVATE ${UI_NAME}
-    PRIVATE ${PHYS_NAME}
+    PUBLIC ${CORE_NAME}
+    PUBLIC ${RESOURCES_NAME}
+    PUBLIC ${LOW_NAME}
+    PUBLIC ${UI_NAME}
+    PUBLIC ${PHYS_NAME}
 )
 
 set(ENGINE_NAME ${ENGINE_NAME} PARENT_SCOPE) #outer scope variable only
-
-set(ENGINE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Header PARENT_SCOPE)

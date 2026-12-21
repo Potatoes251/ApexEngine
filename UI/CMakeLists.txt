@@ -13,9 +13,8 @@ source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${PROJECT_FILES})
 target_sources(${UI_NAME} PRIVATE ${PROJECT_FILES})
 
 target_include_directories(${UI_NAME} 
-	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Header/Public
 	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Header/Private
-	PRIVATE ${CORE_INCLUDE_DIR}
+	PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Header/Public
 )
 
 target_include_directories(${UI_NAME} PRIVATE ${LIB_INCLUDE_DIR})
@@ -25,10 +24,6 @@ target_link_libraries(${UI_NAME}
     PRIVATE user32
     PRIVATE gdi32
     PRIVATE shell32
-    PRIVATE ${LIB_NAME}
     PRIVATE ${CORE_NAME}
 )
 set(UI_NAME ${UI_NAME} PARENT_SCOPE) #outer scope variable only
-
-set(UI_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Header/Public PARENT_SCOPE)
-#This command sets the LIB_INCLUDE_DIR variable to the path of the 'include' directory
