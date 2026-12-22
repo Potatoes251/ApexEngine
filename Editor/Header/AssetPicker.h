@@ -123,12 +123,13 @@ namespace Apex::Resources
 
         void DrawToolbar();
 
-        std::string DrawGrid(int cols, const std::string& filterStr);
+        std::optional<std::string> DrawGrid(int cols, const std::string& filterStr);
 
         void CommitSelection(const std::string& pickedPath);
 
         bool m_isOpen = false;
         bool m_newAsset = false;
+        bool m_engineAssets = false;
         ResourceHandle<T>* m_target = nullptr;
         ThumbnailRenderer* m_thumbnails = nullptr;
         std::vector<std::string> m_cachedPaths;
@@ -161,6 +162,8 @@ namespace Apex::Resources
             if (MatchesType(entry.path()))
                 m_cachedPaths.push_back(entry.path().generic_string());
         }
+
+        if (!m_engineAssets) return;
 
         for (auto& entry : std::filesystem::recursive_directory_iterator("ApexAssets/"))
         {
@@ -195,15 +198,28 @@ namespace Apex::Resources
         m_gui->InputText("##filter", m_filter, sizeof(m_filter));
         m_gui->SameLine(0.f, 4.f);
         if (m_gui->Button("Refresh")) ScanAssets();
+
+        if (m_gui->Checkbox("EngineAssets", &m_engineAssets)) ScanAssets();
+
         m_gui->Separator();
     }
 
     template<typename T>
-    inline std::string AssetPicker<T>::DrawGrid(int cols, const std::string& filterStr)
+    inline std::optional<std::string> AssetPicker<T>::DrawGrid(int cols, const std::string& filterStr)
     {
         m_gui->BeginChildPanel("##ap_grid", 0.f, -30.f, false);
 
-        int col = 0;
+        m_gui->PushID("##none");
+        bool clearPicked = DrawPickerCell(m_gui, "None", 0);
+        m_gui->PopID();
+
+        if (clearPicked)
+        {
+            m_gui->EndChildPanel();
+            return std::string{}; // empty path means "clear"
+        }
+
+        int col = 1;
         for (const auto& pathStr : m_cachedPaths)
         {
             if (!filterStr.empty())
@@ -233,13 +249,15 @@ namespace Apex::Resources
             m_gui->TextDisabled("No assets found.");
 
         m_gui->EndChildPanel();
-        return {};
+        return std::nullopt;
     }
 
     template<typename T>
     inline void AssetPicker<T>::CommitSelection(const std::string& pickedPath)
     {
-        ResourceHandle<T> newVal = m_resourceManager->CreateAsync<T>(pickedPath);
+        ResourceHandle<T> newVal;
+        if (!pickedPath.empty())
+            newVal = m_resourceManager->CreateAsync<T>(pickedPath);
         CtrlZ::CommandManager::Get().Execute(std::make_unique<CtrlZ::SetAssetCommand<T>>(m_target, *m_target, newVal));
         m_newAsset = true;
         m_isOpen = false;
@@ -260,13 +278,9 @@ namespace Apex::Resources
 
         std::string filterStr(m_filter);
 
-        std::string picked = DrawGrid(cols, filterStr);
-        if (!picked.empty())
+        if (std::optional<std::string> picked = DrawGrid(cols, filterStr))
         {
-            CommitSelection(picked);
-            m_gui->EndPanel();
-            m_gui->EndModalBlock();
-            return;
+            CommitSelection(*picked);
         }
 
         m_gui->EndPanel();

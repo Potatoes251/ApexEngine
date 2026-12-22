@@ -14,7 +14,7 @@ namespace Apex::Resources
     public:
         ScriptPicker(UserInterface::IGUI* gui) : m_gui(gui) {}
 
-        void Open(Rendering::Scene* scene, Scripting::ScriptComponent* target);
+        void Open(Scripting::ScriptComponent* target);
 
         void Draw();
 
@@ -26,7 +26,6 @@ namespace Apex::Resources
         bool m_newScript = false;
         Apex::Scripting::ScriptComponent* m_target = nullptr;
         Apex::UserInterface::IGUI* m_gui;
-        Rendering::Scene* m_scene = nullptr;
     };
 }
 

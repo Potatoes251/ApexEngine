@@ -586,7 +586,7 @@ void Apex::Editor::ComponentsViewer::DrawScriptComponent(Apex::Scripting::Script
 
 	float width = m_gui->GetAvailableSize()[0];
 	if (m_gui->ButtonSized("Select Script##" + std::to_string(script->GetId()), { width, 22.f }))
-		m_scriptPicker.Open(m_scene, script);
+		m_scriptPicker.Open(script);
 
 	// Exposed variables from Lua
 	for (auto& var : script->GetExposedVariables())

@@ -153,6 +153,18 @@ void MaterialEditor::DrawTexture(Resources::ResourceHandle<Texture>* texture, in
         m_texturePicker.Open(texture);
 }
 
+static inline std::string FitText(IDrawList* drawList, std::string text, float maxWidth)
+{
+    if (drawList->CalculateTextSize(text)[0] <= maxWidth)
+        return text;
+
+    while (!text.empty() &&
+        drawList->CalculateTextSize(text + "...")[0] > maxWidth)
+        text.pop_back();
+
+    return text + "...";
+}
+
 void MaterialEditor::DrawShaderPicker(std::string& out_shaderPath, bool& out_open, const std::string shaderType)
 {
     m_gui->AlignTextToFramePadding();
@@ -167,27 +179,44 @@ void MaterialEditor::DrawShaderPicker(std::string& out_shaderPath, bool& out_ope
 
     if (!out_open) return;
 
-    m_gui->BeginModalBlock("Select " + shaderType + " Shader");
-    m_gui->BeginPanel("Select " + shaderType + " Shader", &out_open, false, true);
-
     if (!std::filesystem::exists("ApexAssets/") || !out_open)
     {
-        m_gui->EndPanel();
-        m_gui->EndModalBlock();
         out_open = false;
         return;
     }
+
+    m_gui->BeginModalBlock("Select " + shaderType + " Shader");
+    m_gui->BeginPanel("Select " + shaderType + " Shader", &out_open, false, true);
+
+
+    constexpr float NAME_W = 200.f;  // max name width
+    constexpr float PATH_X = 230.f;  // where every path starts
 
     for (auto& entry : std::filesystem::recursive_directory_iterator("ApexAssets/"))
     {
         if (!entry.is_regular_file()) continue;
         auto ext = entry.path().extension();
-        if (ext != ".glsl" && ext != ".frag" && ext != ".vert") continue;
+        if (ext != ".glsl" && ext != ".frag" && ext != ".vert" && ext != ".comp") continue;
 
-        std::string path = entry.path().generic_string();
-        if (m_gui->Button(path))
+        std::filesystem::path path = entry.path();
+        std::string fullPath = path.generic_string();
+        std::string name = FitText(m_gui->GetDrawList(), path.filename().generic_string(), NAME_W);
+
+        m_gui->PushID(fullPath.c_str());
+        bool clicked = m_gui->Button(name);
+        if (m_gui->IsItemHovered())
         {
-            out_shaderPath = path;
+            m_gui->BeginTooltip();
+            m_gui->Text(fullPath);
+            m_gui->EndTooltip();
+        }
+        m_gui->SameLine(PATH_X);
+        m_gui->TextDisabled(path.parent_path().generic_string());
+        m_gui->PopID();
+
+        if (clicked)
+        {
+            out_shaderPath = fullPath;
             out_open = false;
             break;
         }

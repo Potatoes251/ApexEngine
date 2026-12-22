@@ -33,11 +33,6 @@ std::vector<ExposedVar> MeshRenderer::GetExposedVariables()
     {
         std::string name = "Material" + std::to_string(i);
 
-        if (i < m_model->GetMeshes().size() && !m_model->GetMeshes()[i].GetName().empty())
-        {
-            name = m_model->GetMeshes()[i].GetName();
-        }
-
         ResourceHandle<Material>& mat = m_materials[i];
         variables.push_back({ name, ExposedVar::Material, &mat});
     }

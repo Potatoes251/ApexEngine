@@ -36,6 +36,7 @@ namespace Apex::Rendering
 		copy->m_graph = m_graph;
 		copy->m_shader = m_shader;
 		copy->m_name = m_name;
+		copy->m_isDirty = m_isDirty;
 
 		CloneObjects(copy);
 		ReparentObjects(copy);

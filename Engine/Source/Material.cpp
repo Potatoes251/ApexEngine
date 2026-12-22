@@ -88,7 +88,7 @@ void Material::Save()
 
 	if (hasUniforms)
 	{
-		if (needsComma) file << ",\n";
+		file << ",\n";
 		file << "\t\"properties\": {";
 		WriteProperties(file);
 		file << "\n\t}";
@@ -97,7 +97,7 @@ void Material::Save()
 
 	if (hasTextures)
 	{
-		if (needsComma) file << ",\n";
+		file << ",\n";
 		file << "\t\"textures\": [";
 
 		bool firstTex = true;
@@ -183,7 +183,7 @@ void Material::LoadFromFile()
 
 		if (category == "shader")
 		{
-			parser.ParseString();
+			parser.ParseString(); // required for retro compatibility with older version
 		}
 		else if (category == "computeShader")
 		{

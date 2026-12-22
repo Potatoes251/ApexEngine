@@ -1024,8 +1024,10 @@ namespace Apex::Editor
         m_gui.Separator();
 
         if (entry.m_isFolder)
-            if (m_gui.MenuItem("Open")) NavigateTo(entry.m_path);
-
+        {
+            if (m_gui.MenuItem("Open")) 
+                NavigateTo(entry.m_path);
+        }
         else if (m_gui.MenuItem("Load") && m_onLoad)
             m_onLoad(entry);
 

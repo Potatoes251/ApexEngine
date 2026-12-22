@@ -11,20 +11,29 @@ using namespace Apex::Resources;
 using namespace Apex::Rendering;
 using namespace Apex::UserInterface;
 
-void ScriptPicker::Open(Rendering::Scene* scene, Apex::Scripting::ScriptComponent* target)
+void ScriptPicker::Open(Apex::Scripting::ScriptComponent* target)
 {
-    m_scene = scene;
     m_target = target;
     m_isOpen = true;
 }
 
-static std::string DrawScriptGrid(IGUI* gui, int cols)
+static std::optional<std::string> DrawScriptGrid(IGUI* gui, int cols)
 {
     uint32_t scriptIcon = Apex::Editor::EditorIcon::Get("ApexAssets/Icons/script.png");
 
     gui->BeginChildPanel("##sp_grid", 0.f, -30.f, false);
 
-    int col = 0;
+    gui->PushID("##none");
+    bool clearPicked = DrawPickerCell(gui, "None", 0);
+    gui->PopID();
+
+    if (clearPicked)
+    {
+        gui->EndChildPanel();
+        return std::string{}; // empty path means "clear"
+    }
+
+    int col = 1;
     try
     {
         for (auto& entry : std::filesystem::recursive_directory_iterator("Assets/"))
@@ -55,25 +64,17 @@ static std::string DrawScriptGrid(IGUI* gui, int cols)
     }
 
     gui->EndChildPanel();
-    return {};
+    return std::nullopt;
 }
 
 static void CommitScriptSelection(
     Apex::Scripting::ScriptComponent* target,
-    Apex::Rendering::Scene* scene,
     const std::string& newPath)
 {
     if (target->GetScriptPath() == newPath) return;
 
-    if (scene)
-    {
-        Apex::CtrlZ::CommandManager::Get().Execute(
-            std::make_unique<Apex::CtrlZ::SetScriptPathCommand>(target, target->GetScriptPath(), newPath));
-    }
-    else
-    {
-        target->SetScript(newPath);
-    }
+    Apex::CtrlZ::CommandManager::Get().Execute(
+        std::make_unique<Apex::CtrlZ::SetScriptPathCommand>(target, target->GetScriptPath(), newPath));
 }
 
 void ScriptPicker::Draw()
@@ -91,15 +92,12 @@ void ScriptPicker::Draw()
 
     int cols = PickerColumnCount(m_gui->GetAvailableSize()[0]);
 
-    std::string picked = DrawScriptGrid(m_gui, cols);
-    if (!picked.empty() && m_target)
+    std::optional<std::string> picked = DrawScriptGrid(m_gui, cols);
+    if (picked && m_target)
     {
-        CommitScriptSelection(m_target, m_scene, picked);
+        CommitScriptSelection(m_target, *picked);
         m_newScript = true;
         m_isOpen = false;
-        m_gui->EndPanel();
-        m_gui->EndModalBlock();
-        return;
     }
 
     m_gui->EndPanel();
