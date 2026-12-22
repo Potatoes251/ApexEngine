@@ -11,7 +11,11 @@ in float vViewSpaceDepth;
 uniform int       uUseTexture;
 uniform vec3      uTint;
 
-layout(binding = 0) uniform sampler2D uTexture;
+layout(binding = 0) uniform sampler2D uAlbedo;
+layout(binding = 1) uniform sampler2D uNormal;
+layout(binding = 2) uniform sampler2D uMetallic;
+layout(binding = 3) uniform sampler2D uRoughness;
+layout(binding = 4) uniform sampler2D uOcclusion;
 
 uniform vec3 uLightPos;
 uniform vec3 uLightColor;
@@ -288,7 +292,7 @@ void main()
 {
     // Base color: texture or solid color
     vec3 baseColor = (uUseTexture == 1)
-        ? texture(uTexture, vTexCoord).rgb * uTint
+        ? texture(uAlbedo, vTexCoord).rgb * uTint
         : vec3(0.75, 0.75, 0.75) * uTint;
 
 	vec3 color = vec3(0.0);

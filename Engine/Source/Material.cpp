@@ -120,17 +120,6 @@ void Material::Save()
 
 }
 
-void Material::AddEmptyTexture()
-{
-	if (m_textures.size() >= MAX_TEXTURES)
-	{
-		LOG_WARNING_CAT("Resource", "Cannot have more than {} textures in a material", MAX_TEXTURES);
-		return;
-	}
-
-	m_textures.push_back(m_rm->CreateAsync<Texture>("Assets/Textures/Blank.png"));
-}
-
 void Material::WriteProperties(std::ofstream& file_out)
 {
 	bool first = true;
@@ -255,13 +244,25 @@ void Material::ParseTextures(Serialization::SerialParser& parser)
 {
 	parser.Expect('[');
 
+	int idx = 0;
+
 	while (!parser.Peek(']'))
 	{
-		m_textures.push_back(m_rm->CreateAsync<Texture>(parser.ParseString()));
+		if (idx < TEXTURE_COUNT)
+		m_textures[idx++] = (m_rm->CreateAsync<Texture>(parser.ParseString()));
 
 		if (parser.Peek(','))
 			parser.Expect(',');
 	}
-
+	
 	parser.Expect(']');
+	
+	if (idx >= TEXTURE_COUNT) return;
+
+	ResourceHandle<Texture> blank = m_rm->CreateAsync<Texture>("ApexAssets/Textures/Blank.png");
+	while (idx < TEXTURE_COUNT)
+	{
+		m_textures[idx++] = blank;
+	}
+
 }

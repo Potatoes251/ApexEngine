@@ -4,7 +4,7 @@
 #include <unordered_map>
 #include <variant>
 #include <string>
-#include <vector>
+#include <array>
 
 #include "ResourceHandle.h"
 #include "ResourceManager.h"
@@ -19,6 +19,21 @@ class Shader;
 
 namespace Apex::Rendering
 {
+	enum class TextureSlot : uint8_t
+	{
+		Albedo,
+		Normal,
+		Metallic,
+		Roughness,
+		Occlusion,
+		//Emissive,
+		Count
+	};
+
+	constexpr size_t TEXTURE_COUNT = static_cast<size_t>(TextureSlot::Count);
+
+	constexpr std::array<std::string_view, TEXTURE_COUNT> TEXTURE_NAMES{ "Albedo", "Normal", "Metallic", "Roughness", "Occlusion"/*, "Emissive"*/ };
+
 	class Material : public IResource
 	{
 	public:
@@ -41,10 +56,8 @@ namespace Apex::Rendering
 		LibMath::Vector3 GetTint() const { return m_tint; }
 		void SetTint(const LibMath::Vector3& t) { m_tint = t; }
 
-		void AddEmptyTexture();
-
 		Resources::ResourceHandle<ComputeShader> GetComputeShader() const { return m_computeShader; }
-		std::vector<Resources::ResourceHandle<Texture>>& GetTextures() { return m_textures; }
+		std::array<Resources::ResourceHandle<Texture>, TEXTURE_COUNT>& GetTextures() { return m_textures; }
 
 	private:
 		void WriteProperties(std::ofstream& file_out);
@@ -55,8 +68,7 @@ namespace Apex::Rendering
 		using UniformValue = std::variant<int, float, LibMath::Vector3, LibMath::Vector4>;
 		std::unordered_map<std::string, UniformValue> m_uniforms;
 
-		static constexpr int MAX_TEXTURES = 5;
-		std::vector<Resources::ResourceHandle<Texture>> m_textures;
+		std::array<Resources::ResourceHandle<Texture>, TEXTURE_COUNT> m_textures;
 
 		Resources::ResourceHandle<ComputeShader> m_computeShader = nullptr;
 		LibMath::Vector3 m_tint{ 1.f, 1.f, 1.f };

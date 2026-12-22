@@ -95,9 +95,6 @@ void Apex::Editor::MaterialEditor::DrawPreviewAndHeader()
     if (m_gui->ButtonSized("Save", { width, 26.f }))
         SaveMaterial();
 
-    if (m_gui->ButtonSized("Add Texture", { width, 26.f }))
-        m_currentMat->AddEmptyTexture();
-
     m_gui->EndChildPanel();
 }
 
@@ -117,7 +114,7 @@ void Apex::Editor::MaterialEditor::DrawTint()
 void Apex::Editor::MaterialEditor::DrawTextureList()
 {
     auto& textures = m_currentMat->GetTextures();
-    for (int i = 0; i < static_cast<int>(textures.size()); ++i)
+    for (size_t i = 0; i < textures.size(); ++i)
         DrawTexture(&textures[i], i);
 }
 
@@ -132,7 +129,8 @@ void Apex::Editor::MaterialEditor::SaveMaterial()
 
 void MaterialEditor::DrawTexture(Resources::ResourceHandle<Texture>* texture, int id)
 {
-    std::string label = "Texture " + std::to_string(id) + ":";
+    std::string label = TEXTURE_NAMES[id].data();
+    label += " :";
     m_gui->AlignTextToFramePadding();
     m_gui->Text(label);
     m_gui->SameLine(LABEL_W);

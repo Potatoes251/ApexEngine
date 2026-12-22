@@ -104,8 +104,8 @@ namespace Apex::Resources
     {
     public:
         AssetPicker(Apex::UserInterface::IGUI* gui,
-            Apex::Resources::ResourceManager* resourceManager)
-            : m_gui(gui), m_resourceManager(resourceManager) {
+            Apex::Resources::ResourceManager* resourceManager, bool allowClearOption = true)
+            : m_gui(gui), m_resourceManager(resourceManager), m_allowClearOption(allowClearOption) {
         }
 
         void Open(ResourceHandle<T>* target);
@@ -127,9 +127,6 @@ namespace Apex::Resources
 
         void CommitSelection(const std::string& pickedPath);
 
-        bool m_isOpen = false;
-        bool m_newAsset = false;
-        bool m_engineAssets = false;
         ResourceHandle<T>* m_target = nullptr;
         ThumbnailRenderer* m_thumbnails = nullptr;
         std::vector<std::string> m_cachedPaths;
@@ -137,6 +134,11 @@ namespace Apex::Resources
 
         Apex::UserInterface::IGUI* m_gui;
         Apex::Resources::ResourceManager* m_resourceManager;
+
+        bool m_allowClearOption;
+        bool m_isOpen = false;
+        bool m_newAsset = false;
+        bool m_engineAssets = false;
 
         static constexpr float THUMB_SIZE = 72.f;
         static constexpr float LABEL_HEIGHT = 20.f;
@@ -209,17 +211,20 @@ namespace Apex::Resources
     {
         m_gui->BeginChildPanel("##ap_grid", 0.f, -30.f, false);
 
-        m_gui->PushID("##none");
-        bool clearPicked = DrawPickerCell(m_gui, "None", 0);
-        m_gui->PopID();
-
-        if (clearPicked)
+        if (m_allowClearOption)
         {
-            m_gui->EndChildPanel();
-            return std::string{}; // empty path means "clear"
+            m_gui->PushID("##none");
+            bool clearPicked = DrawPickerCell(m_gui, "None", 0);
+            m_gui->PopID();
+
+            if (clearPicked)
+            {
+                m_gui->EndChildPanel();
+                return std::string{}; // empty path means "clear"
+            }
         }
 
-        int col = 1;
+        int col = m_allowClearOption ? 1 : 0;
         for (const auto& pathStr : m_cachedPaths)
         {
             if (!filterStr.empty())
