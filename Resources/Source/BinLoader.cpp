@@ -74,7 +74,7 @@ bool BinLoader::LoadLegacy(std::ifstream& file, Model& model)
 
 bool BinLoader::Export(std::string const& path, Model const& model)
 {
-    LOG_INFO_CAT("Resource", "Start exporting {} to bin", path.c_str());
+    LOG_INFO_CAT("Resource", "Start exporting {} to bin", path);
     std::filesystem::path binaryPath = path;
     binaryPath.replace_extension(".mesh");
     std::filesystem::path folderPath = binaryPath.parent_path();
@@ -109,7 +109,11 @@ bool BinLoader::Export(std::string const& path, Model const& model)
         WriteVerticesIndices(mesh, file);
     }
 
-    if (model.m_animations.size() == 0) return true;
+    if (model.m_animations.size() == 0)
+    {
+        LOG_INFO_CAT("Resource", "Successfully exported {} to bin", path);
+        return true;
+    }
 
     folderPath /= "Animation";
     if (!std::filesystem::exists(folderPath)) 
@@ -119,6 +123,7 @@ bool BinLoader::Export(std::string const& path, Model const& model)
 
     WriteAnimations(model, folderPath);
 
+    LOG_INFO_CAT("Resource", "Successfully exported {} to bin with {} animations", path, model.m_animations.size());
     return true;
 }
 

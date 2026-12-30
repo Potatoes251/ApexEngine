@@ -139,14 +139,14 @@ namespace Apex::Editor
         m_rhi.SetClearColor(0.12f, 0.12f, 0.14f, 1.f);
         m_rhi.Clear();
 
-        // Fixed camera looking at the origin Ã¢ÂÂ sphere is at origin, radius 1
+        // Fixed camera looking at the origin sphere is at origin, diameter 1
         LibMath::Vector3 eye = { 1.8f, 1.2f, 2.2f };
         LibMath::Vector3 center = { 0.f, 0.f, 0.f };
         LibMath::Vector3 up = { 0.f, 1.f, 0.f };
         LibMath::Matrix4 view = LibMath::Matrix4::lookAt(eye, center, up);
         LibMath::Matrix4 proj = LibMath::Matrix4::perspective(LibMath::Degree{ 45.f }, 1.f, 0.01f, 100.f);
-        LibMath::Matrix4 mvp = proj * view;
-        LibMath::Matrix4 model = LibMath::Matrix4::identity();
+        LibMath::Matrix4 model = LibMath::Matrix4::createScale(LibMath::Vector3(2.f));
+        LibMath::Matrix4 mvp = proj * view * model;
 
         LibMath::Vector3 lightDir = { 0.577f, 0.577f, 0.577f };
 

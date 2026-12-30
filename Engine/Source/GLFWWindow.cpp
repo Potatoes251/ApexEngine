@@ -177,7 +177,13 @@ namespace Apex::Windowing
         if (allowMultiple)
             openFileName.Flags |= OFN_ALLOWMULTISELECT;
 
-        if (!GetOpenFileNameW(&openFileName))
+        const std::filesystem::path previousCwd = std::filesystem::current_path();
+
+        const BOOL accepted = GetOpenFileNameW(&openFileName);
+
+        std::filesystem::current_path(previousCwd);
+
+        if (!accepted)
             return result; // cancelled
 
         // Multi-select: buffer is "dir\0file1\0file2\0\0"

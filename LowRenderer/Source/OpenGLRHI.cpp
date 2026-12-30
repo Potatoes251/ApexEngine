@@ -248,6 +248,22 @@ namespace Apex::Rendering
 	}
 
 	// ── Textures ─────────────────────────────────────────────────
+	struct GLFormat { GLenum m_internal; GLenum m_pixel; };
+
+	static GLFormat ToGLFormat(int channels)
+	{
+		switch (channels)
+		{
+		case 1: return { GL_R8,  GL_RED };
+		case 2: return { GL_RG8, GL_RG };
+		case 3: return { static_cast<GLenum>(GL_RGB8), GL_RGB };
+		case 4: return { static_cast<GLenum>(GL_RGBA8), GL_RGBA };
+		default:
+			assert(false && "Unsupported channel count");
+			return { GL_RGBA8, GL_RGBA };
+		}
+	}
+
 	RHITextureHandle OpenGLRHI::CreateTexture(const TextureDescription& desc)
 	{
 		GLuint glTexture;
@@ -257,9 +273,10 @@ namespace Apex::Rendering
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-		const GLenum internalFmt = (desc.m_channels == 4) ? GL_RGBA8 : GL_RGB8;
-		const GLenum pixelFmt = (desc.m_channels == 4) ? GL_RGBA : GL_RGB;
-		glTexImage2D(GL_TEXTURE_2D, 0, internalFmt, desc.m_width, desc.m_height, 0, pixelFmt, GL_UNSIGNED_BYTE, desc.m_data);
+
+		GLFormat format = ToGLFormat(desc.m_channels);
+
+		glTexImage2D(GL_TEXTURE_2D, 0, format.m_internal, desc.m_width, desc.m_height, 0, format.m_pixel, GL_UNSIGNED_BYTE, desc.m_data);
 		glGenerateMipmap(GL_TEXTURE_2D);
 
 		RHITextureHandle texture = NewHandle();
@@ -273,16 +290,15 @@ namespace Apex::Rendering
 		glGenTextures(1, &glTexture);
 		glBindTexture(GL_TEXTURE_CUBE_MAP, glTexture);
 
-		const GLenum internalFmt = (desc[0].m_channels == 4) ? GL_RGBA8 : GL_RGB8;
-		const GLenum pixelFmt = (desc[0].m_channels == 4) ? GL_RGBA : GL_RGB;
+		GLFormat format = ToGLFormat(desc[0].m_channels);
 
 		for (int i = 0; i < 6; i++)
 		{
 			assert(desc[i].m_width == desc[0].m_width);
 			assert(desc[i].m_height == desc[0].m_height);
 			assert(desc[i].m_channels == desc[0].m_channels);
-			glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, internalFmt, 
-				desc[i].m_width, desc[i].m_height, 0, pixelFmt, GL_UNSIGNED_BYTE, desc[i].m_data);
+			glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, format.m_internal,
+				desc[i].m_width, desc[i].m_height, 0, format.m_pixel, GL_UNSIGNED_BYTE, desc[i].m_data);
 		}
 
 		//glGenerateMipmap(GL_TEXTURE_CUBE_MAP);

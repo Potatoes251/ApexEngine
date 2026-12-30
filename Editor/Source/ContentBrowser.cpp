@@ -133,7 +133,6 @@ namespace Apex::Editor
         m_window(window),
         m_rootPath(Fs::weakly_canonical(rootPath)),
         m_currentPath(Fs::weakly_canonical(rootPath)),
-        m_resourceManager(resourceManager),
         m_thumbnails(rhi, resourceManager)
     {
         Refresh();

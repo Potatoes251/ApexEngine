@@ -144,7 +144,6 @@ namespace Apex::Editor
 		// State
 		Apex::UserInterface::IGUI& m_gui;
 		Apex::Windowing::IWindow& m_window;
-		Apex::Resources::ResourceManager& m_resourceManager;
 		ThumbnailRenderer					m_thumbnails;
 		Fs::path							m_rootPath;
 		Fs::path							m_currentPath;

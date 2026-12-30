@@ -190,6 +190,24 @@
         }
       }
     }
+  },
+  {
+    "id": 5234,
+    "parent": null,
+    "name": "PBR Sphere test",
+    "position": [1.523101,2.320366,25.231487],
+    "rotation": [0.000000,0.000000,0.000000,1.000000],
+    "scale": [1.000000,1.000000,1.000000],
+    "components": {
+      "MeshRenderer": {
+        "enabled": true,
+        "model": "ApexAssets/Meshes/Sphere/Sphere.mesh",
+        "materials": [
+            "Assets/Material/PBR_test.mat"
+        ],
+        "castShadow": false 
+      }
+    }
   }
 ]
 }
